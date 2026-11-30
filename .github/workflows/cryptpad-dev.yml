@@ -1,0 +1,112 @@
+name: Build and Attach Dev CryptPad Release Asset
+
+on:
+  schedule:
+    - cron: '0 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Fetch CryptPad Latest Release Tag
+        id: tags
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          CRYPTPAD_TAG=$(gh release view --repo cryptpad/cryptpad --json tagName -q .tagName)
+          echo "CryptPad latest release: $CRYPTPAD_TAG"
+          echo "cryptpad_tag=$CRYPTPAD_TAG" >> $GITHUB_OUTPUT
+
+      - name: Download and extract CryptPad
+        run: |
+          CRYPTPAD_TAG="${{ steps.tags.outputs.cryptpad_tag }}"
+          curl -L "https://github.com/cryptpad/cryptpad/archive/refs/tags/${CRYPTPAD_TAG}.zip" -o cryptpad.zip
+          unzip -q cryptpad.zip
+
+          EXTRACTED_DIR=$(find . -maxdepth 1 -type d -name "cryptpad-*" | head -n 1)
+          mv "$EXTRACTED_DIR" cryptpad
+          rm cryptpad.zip
+
+          cp -r cryptpad cryptpad-office
+
+      - name: Install Dependencies (Standard)
+        run: |
+          cd cryptpad
+          npm ci
+          npm run install:components
+
+      - name: Install Dependencies & OnlyOffice (Office version)
+        run: |
+          cd cryptpad-office
+          npm ci
+          npm run install:components
+          ./install-office.sh --accept-license --trust-repository
+
+      - name: Add SSO Plugin (Both)
+        run: |
+          for dir in cryptpad cryptpad-office; do
+            cd "$dir/lib"
+            mkdir -p plugins
+            cd plugins
+            git clone https://github.com/cryptpad/sso
+            cd sso
+            npm ci
+            cd ../../../..
+          done
+
+      - name: Download, extract and overwrite customized files (dev)
+        run: |
+          curl -fL "https://github.com/AurionMail/cryptpad_customized/archive/refs/tags/dev.zip" -o customized.zip
+          unzip -q customized.zip
+
+          EXTRACTED_CUSTOM=$(find . -maxdepth 1 -type d -name "cryptpad_customized-*" | head -n 1)
+
+          for dir in cryptpad cryptpad-office; do
+            # 1. Move customize directory to cryptpad root
+            if [ -d "$EXTRACTED_CUSTOM/customize" ]; then
+              cp -r "$EXTRACTED_CUSTOM/customize" "$dir/"
+            fi
+
+            # 2. Overwrite node_modules directory files in cryptpad
+            if [ -d "$EXTRACTED_CUSTOM/node_modules" ]; then
+              cp -r "$EXTRACTED_CUSTOM/node_modules/." "$dir/node_modules/"
+            fi
+
+            # 3. Overwrite www directory files in cryptpad
+            if [ -d "$EXTRACTED_CUSTOM/www" ]; then
+              cp -r "$EXTRACTED_CUSTOM/www/." "$dir/www/"
+            fi
+          done
+
+          rm -rf "$EXTRACTED_CUSTOM" customized.zip
+
+      - name: Archive CryptPad Packages
+        run: |
+          zip -r cryptpad.zip cryptpad/
+          zip -r cryptpad-office.zip cryptpad-office/
+
+      - name: Upload zips to Dev Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: dev
+          name: dev
+          prerelease: true
+          make_latest: false
+          fail_on_unmatched_files: true
+          files: |
+            cryptpad.zip
+            cryptpad-office.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
