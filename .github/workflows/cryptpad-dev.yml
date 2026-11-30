@@ -1,4 +1,4 @@
-name: Build and Attach Dev CryptPad Release Asset
+name: Build and Attach Dev CryptPad Asset
 
 on:
   schedule:
