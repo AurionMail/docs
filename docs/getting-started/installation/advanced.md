@@ -235,6 +235,8 @@ Now, because of restrcitions in plugin system of Bulwark, we can't just provide 
 by your real domain
 - Zip `index.js` and `manifest.json` into a zip file and upload it in administration part of Bulwark
 - Enforce this plugin and go to the plugin Settings to write the API URL, OAuth URL and Pad URL.
+#### Calendar Plugin
+Just go to the marketplace on admin UI and download the Calendar True End to End plugin. There is no need to edit manifest or upload manually this time.
 ### Cryptpad
 Nothing to do, it has been configured with "nano /home/pad/cryptpad/config/sso.js and add the content [sso file](../../examples/env/pad/sso.js)" Remember ?
 ## And now ?

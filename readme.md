@@ -11,7 +11,7 @@
 </div>
 The AurionMail Suite is a free and open-source end-to-end encrypted productivity suite.
 
-**TL;DR:** AurionMail Suite delivers a Proton-like user experience by combining proven technologies such as CryptPad, Bulwark Webmail, Stalwart Mail Server, Ory Hydra, and OpenPGP.
+**TL;DR:** AurionMail Suite try to deliver a Proton-like user experience by combining proven technologies such as CryptPad, Bulwark Webmail, Stalwart Mail Server, Ory Hydra, and OpenPGP.
 
 ## The Problem
 CryptPad is a powerful collaborative suite, but email falls outside its core scope. Consequently, using encrypted documents alongside encrypted emails traditionally requires managing two separate accounts and passwords.
@@ -26,6 +26,9 @@ Additionally, we refreshed CryptPad's UI to provide a modern, cohesive look and 
 ## Video Demo
 Demonstrate the Single login to access Mail encryption and Cryptpad documents + the new Cryptpad UI
 ![Demo Video](./docs/assets/images/demo.gif)
+
+Demonstrate the new "Share from Cryptpad" Feature
+![Demo Video](./docs/assets/images/demo2.gif)
 ## Why AurionMail Suite?
 
 Existing privacy solutions usually force a compromise between **user experience**, **self-hosting control**, and **open standards**. 
@@ -61,12 +64,12 @@ Proton offers a smooth single-password experience, but its backend is closed-sou
 - **Account install** : You can create users in LDAP with your workflow and give them a temporary password. Users then visit sso.domain/init to create their master password and activate their account.
 - **Web Key Server** : Imported/Generated key in the PGP Plugin are automatically discoverable with Web Key Directory.
 - **Basic Integration with external SSO with OIDC** : Let users authenticate with an external IdP supporting OIDC. Users still need a second password to encryot their data in AurionMail.
+- **Calendar Encryption** : See [this page](github.com/paulhenry46/calendar-plugin/) for details
 
 ### Roadmap / Planned Features
 - **Emergency Account Hold:** A secure URL generated at account creation that disables the account if accessed (protecting data if a master password is compromised).
 - **Emergency Account Destruction:** A secure URL that permanently destroys the account and its associated keys if visited.
 - **Contacts Encryption**
-- **Calendar Encryption** (WIP)
 - **Advanced Integration with external SSO** : Promote users as admin depending of their group.
 
 ## Screenshots
@@ -96,6 +99,12 @@ Proton offers a smooth single-password experience, but its backend is closed-sou
 <td><sub><b>Cryptpad Drive</b> – Cryptpad is integrated with a refreshed and modern UI</sub></td>
 <td><sub><b>Cryptpad Settings</b> – You can still edit your cryptpad settings.</sub></td>
 </tr>
+<tr>
+<td width="50%"><img src="./docs/assets/images/share.png" alt="Share" /></td>
+</tr>
+<tr>
+<td><sub><b>Share</b> – from  Cryptpad.</sub></td>
+</tr>
 </table>
 
 ## Architecture Overview
@@ -103,28 +112,25 @@ Here is how the components fit together. Items highlighted in **bold** are built
 
 - LDAP: User management (Identity Source of Truth).
 - Ory Hydra: SSO OAuth2/OIDC backend handling authorization flows.
-- **SSO Web App:** Frontend for authentication and Zero-Knowledge key derivation.
+- **SSO Web App:** Frontend for OPAQUE authentication and Zero-Knowledge key derivation.
 - Stalwart Server: High-performance JMAP mail server backend.
 - Bulwark Webmail: Webmail frontend interface.
 - **Bulwark PGP Plugin:** Extension enabling end-to-end OpenPGP mail encryption.
+- **Calendar End to End Plugin:** Extension enabling calendar end-to-end encryption.
 - **Core-API:** Central server managing key sync, session state, and inter-app communication.
 - **Bridges:** Lightweight bridge scripts handling secure secret sharing during login/logout routines.
-- **CryptPad (Customized):** Integrated with the SSO plugin and custom styling for a unified UI.
+- **CryptPad (Customized):** Integrated with the SSO plugin, custom styling for a unified UI and integration in webmail for the "share from Cryptpad" feature.
 
-AurionMail is a distributed suite. However, you can use [Orchestra](https://github.com/AurionMail/orchestra) to get a single binary covering
-- Hydra
-- SSO
-- Bulwark
-- Core API
-- Bridges
-- Cryptpad Customized
+AurionMail is a distributed suite. However, you can use [Orchestra](https://github.com/AurionMail/orchestra) to get a single binary.
 
 We also support Docker. See [Installation Guide](./docs/getting-started/index.md) for more details.
 ## Repositories & Components
 Explore the individual sub-modules of the project:
+
 - [SSO App](https://github.com/aurionMail/sso)
 - [Bridges](https://github.com/AurionMail/bridges/)
 - [PGP Plugin](https://github.com/AurionMail/bulwark-pgp-plugin)
+- [Calendar Plugin](https://github.com/paulhenry46/pgp-plugin)
 - [Core API](https://github.com/AurionMail/core-api/)
 - [CryptPad Customized](https://github.com/AurionMail/cryptpad_customized/)
 - [Orchestra](https://github.com/AurionMail/orchestra)

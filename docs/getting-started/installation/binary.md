@@ -174,6 +174,8 @@ AurionMail uses a dedicated PGP plugin for Bulwark Webmail to manage end-to-end 
 3. Compress both `index.js` and `manifest.json` into a single `.zip` archive.
 4. Upload the archive via the Bulwark administration panel.
 5. Enable and enforce the plugin and update its settings with your API, OAuth, and Pad URLs.
+#### Bulwark Setup (Calendar Plugin)
+Just go to the marketplace on admin UI and download the Calendar True End to End plugin. There is no need to edit manifest or upload manually this time.
 
 ## Next Steps
 Your setup is complete. Go to [usage.md](../../usage/index.md).
