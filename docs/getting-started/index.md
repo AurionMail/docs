@@ -51,10 +51,11 @@ If you want something which works in minutes, without installing node, you can u
 - Aurion API
 - node
 
-You have just one port and one NGINX file to manage. All complicated configuration is done by the binary. It's magic ! This is not recomanded if you have already installed Cryptpad or if you want to entierely keep control on your configuration, but it is the easier way to start with Aurion. It is experimental, so if you have bugs, something weird, open an issue !
+You have just one port and one NGINX file to manage. All complicated configuration is done by the binary. It's magic ! This is not recomanded if you have already installed Cryptpad or if you want to entierely keep control on your configuration, but it is the easier way to start with Aurion.
 
 To install with orchestra : [Install with Orchestra](./installation/binary.md)
 #### Binary Cheatsheet
+Here are the ports and services exposed if you use the binary.
 | Service |  Port Usage | Address & Port | Domain | User | Update type | Path | in Orchestra |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **LLDAP** |  UI | `127.0.0.1:17170` | `ldap.` | `lldap` | `AUTO (package manager)` | N/A | ❌ No |
