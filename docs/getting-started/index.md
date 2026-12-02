@@ -10,9 +10,12 @@ tags:
 # Aurion Installation Tutorial
 This tutorial covers installation with Stalwart, Bulwark, Ory Hydra, LLDAP, CryptPad and all you need.
 ## Versions
+### Aurion 2.0.1 / Orchestra 2.0.1
+- Stalwart >=1.0.1
+- Cryptpad 26.10.2
 ### Aurion 1.0.0 / Orchestra 1.0.14
 - Stalwart 1.0.1
-- Cryptpad 26.10
+- Cryptpad 26.10.0
 ### Aurion 0.6 / Orchestra 1.0.13
 - Stalwart 0.16.x
 - Cryptpad 25.09
@@ -56,6 +59,7 @@ You have just one port and one NGINX file to manage. All complicated configurati
 To install with orchestra : [Install with Orchestra](./installation/binary.md)
 #### Binary Cheatsheet
 Here are the ports and services exposed if you use the binary.
+
 | Service |  Port Usage | Address & Port | Domain | User | Update type | Path | in Orchestra |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **LLDAP** |  UI | `127.0.0.1:17170` | `ldap.` | `lldap` | `AUTO (package manager)` | N/A | ❌ No |

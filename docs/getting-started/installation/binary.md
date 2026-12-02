@@ -75,7 +75,7 @@ ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON SEQUENCES TO aurionuser;
 sudo useradd -s /bin/false -m aurion
 ```
 2. Download and configure the binary:
-* Fetch the latest release from the [AurionMail Orchestra repository](https://github.com/AurionMail/orchestra/releases).
+* Fetch and unzip the latest release from the [AurionMail Orchestra repository](https://github.com/AurionMail/orchestra/releases).
 * Update the `.env` file according to your environment settings.
 
 3. Initial Run:
@@ -156,26 +156,28 @@ You can manage Orchestra as a system service using a standard systemd service un
 ### Bulwark Setup (Aurion PGP Plugin)
 AurionMail uses a dedicated PGP plugin for Bulwark Webmail to manage end-to-end encryption for emails and Cryptpad documents.
 
-1. Download release 2.0.2 assets:
-* [index.js](https://github.com/AurionMail/bulwark-pgp-plugin/releases/download/2.0.2/index.js?utm_source=gemini)
-* [manifest.json](https://github.com/AurionMail/bulwark-pgp-plugin/releases/download/2.0.2/manifest.json?utm_source=gemini)
+1. Download from the [latest release](https://github.com/AurionMail/bulwark-pgp-plugin/releases) :
+* index.js
+* manifest.json
 
 2. Edit `manifest.json` and replace placeholder domains with your production endpoints:
 ```json
 "httpOrigins": [
   "https://keys.openpgp.org",
   "https://api.DOMAIN_REPLACE_ME"
+  "https://sso.DOMAIN_REPLACE_ME"
 ],
 "frameOrigins": [
   "https://pad.DOMAIN_REPLACE_ME"
+  "https://sso.DOMAIN_REPLACE_ME"
 ]
 
 ```
-3. Compress both `index.js` and `manifest.json` into a single `.zip` archive.
-4. Upload the archive via the Bulwark administration panel.
-5. Enable and enforce the plugin and update its settings with your API, OAuth, and Pad URLs.
-#### Bulwark Setup (Calendar Plugin)
-Just go to the marketplace on admin UI and download the Calendar True End to End plugin. There is no need to edit manifest or upload manually this time.
+3. Compress both `index.js` and `manifest.json` into a single `.zip` archive, with `zip -X aurion_pgpe2e.zip manifest.json index.js`
+4. Go to `https://web.DOMAIN_REPLACE_ME/admin` and upload the archive via the Bulwark administration panel.
+5. Enable, enforce the plugin and update its settings with your API, OAuth, and Pad URLs (without trailing / at the end).
+### Bulwark Setup (Calendar Plugin)
+Just go to the marketplace on admin UI and download the `Calendar True End to End` plugin. There is no need to edit manifest or upload manually this time.
 
 ## Next Steps
 Your setup is complete. Go to [usage.md](../../usage/index.md).

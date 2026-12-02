@@ -92,37 +92,30 @@ map $http_upgrade $connection_upgrade {
 - If you waited to finish installing Bulwark and Cryptpad, relaunch orchestra and finish setup.
 # Configure Auth
 ## Config clients
-### Bulwark
-#### Aurion PGP Plugin
-To use Bulwark with Aurion, you need the Aurion PGP Plugin. This is the central part of AurionMail as this plugin enble users to encrypt mails and cryptpad documents.
+### Bulwark Setup (Aurion PGP Plugin)
+AurionMail uses a dedicated PGP plugin for Bulwark Webmail to manage end-to-end encryption for emails and Cryptpad documents.
 
-Now, because of restrcitions in plugin system of Bulwark, we can't just provide the zip file of the plugin. But don't worry ! It is very simple.
-- Download https://github.com/AurionMail/bulwark-pgp-plugin/releases/download/2.0.1/index.js 
-- Download https://github.com/AurionMail/bulwark-pgp-plugin/releases/download/2.0.1/manifest.json
-- The file you need to edit is the manifest. Indeed, Bulwark require all Origin used by a plugin to be in the manifest. So, you need to replace
-```
+1. Download from the [latest release](https://github.com/AurionMail/bulwark-pgp-plugin/releases) :
+* index.js
+* manifest.json
+
+2. Edit `manifest.json` and replace placeholder domains with your production endpoints:
+```json
 "httpOrigins": [
-    "https://keys.openpgp.org",
-    "https://api.DOMAIN_REPLACE_ME"
-  ],
-    "frameOrigins": [
-    "https://pad.DOMAIN_REPLACE_ME"
-  ],
+  "https://keys.openpgp.org",
+  "https://api.DOMAIN_REPLACE_ME"
+  "https://sso.DOMAIN_REPLACE_ME"
+],
+"frameOrigins": [
+  "https://pad.DOMAIN_REPLACE_ME"
+  "https://sso.DOMAIN_REPLACE_ME"
+]
+
 ```
-by your real domain
-- Zip `index.js` and `manifest.json` into a zip file and upload it in administration part of Bulwark
-- Enforce this plugin and go to the plugin Settings to write the API URL, OAuth URL and Pad URL.
-#### Calendar Plugin
-Just go to the marketplace on admin UI and download the Calendar True End to End plugin. There is no need to edit manifest or upload manually this time.
-### Stalwart
-Navigate to webUI with your admin account, then : Authentication->Directories 
-- Issuer URL : https://oauth.DOMAIN_REPLACE_ME
-- Required Audience : null
-- Required Scopes : null
-- Username Claim : email
-- Name Claim : name 
-- Groups Claim : groups
-- don't forget to add your domain to username domain.
-Navigate to Authentication -> General: Select your created directory as the primary authentication directory
+3. Compress both `index.js` and `manifest.json` into a single `.zip` archive, with `zip -X aurion_pgpe2e.zip manifest.json index.js`
+4. Go to `https://web.DOMAIN_REPLACE_ME/admin` and upload the archive via the Bulwark administration panel.
+5. Enable, enforce the plugin and update its settings with your API, OAuth, and Pad URLs (without trailing / at the end).
+### Bulwark Setup (Calendar Plugin)
+Just go to the marketplace on admin UI and download the `Calendar True End to End` plugin. There is no need to edit manifest or upload manually this time.
 ## And now ?
 You can go to [usage.md](../../usage/index.md).

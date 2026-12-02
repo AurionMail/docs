@@ -10,12 +10,14 @@ tags:
 ---
 # LDAP or External SSO
 AurionMail works
+
 - with an external IdP. This is the source of truth for users, but end-users will need 2 passwords.
+
 - with an LDAP service. In this case, only one password is needed.
 
 If you have already a LDAP service or want to use an external IdP, you can ignore this.
 ## LDAP
-- We use lldap from the [debian repo](https://software.opensuse.org//download.html?project=home%3AMasgalor%3ALLDAP&package=lldap) :
+- In this tutorial, we use lldap from the [debian repo](https://software.opensuse.org//download.html?project=home%3AMasgalor%3ALLDAP&package=lldap) :
 ```
 echo 'deb http://download.opensuse.org/repositories/home:/Masgalor:/LLDAP/Debian_13/ /' | sudo tee /etc/apt/sources.list.d/home:Masgalor:LLDAP.list
 curl -fsSL https://download.opensuse.org/repositories/home:Masgalor:LLDAP/Debian_13/Release.key | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/home_Masgalor_LLDAP.gpg > /dev/null
