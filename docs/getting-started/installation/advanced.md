@@ -13,6 +13,7 @@ tags:
 This tutorial covers the parts in which AurionMail is involved. This tutorial covers installation with Stalwart, Bulwark, Ory Hydra, LLDAP, CryptPad and all you need.
 ## Users
 We need to create 3 users : `aurion`, `bulwark` and `pad`. `aurion` will handle the auth of the users, keys and core API. 
+
 - useradd -s /bin/false -m aurion
 - useradd -s /bin/false -m bulwark
 - useradd -s /bin/false -m pad
@@ -127,10 +128,12 @@ Run the [Installation Script](https://stalw.art/docs/install/platform/linux/) pr
     - [nginx](../../examples/nginx/mail.domain)
 
 Warning : We will soon enable the OIDC provider in stalwart. As a result, we won't be able to connect to admin account in admin webUI. So, you need to add the env variable STALWART_RECOVERY_ADMIN=admin:STALWART_ADMIN_PASSWORD.
+
 - sudo nano /etc/stalwart/stalwart.env
 - Now, go to admin/Settings/x:Http/HttpSecurity/singleton and check permissve CORS to allow bulwark to connect.
 ## Bulwark Webmail
 Some servers do not have enough CPU to build the app, so we let github build it and we download.  
+
 - sudo -u bulwark bash
 - wget https://github.com/bulwarkmail/webmail/releases/download/1.7.8/bulwark-standalone-1.7.8-linux-amd64.tar.gz 
 - tar -xvf bulwark-standalone-1.7.8-linux-amd64.tar.gz
@@ -210,6 +213,7 @@ sudo ./hydra create oauth2-client \
 ### Bulwark
 #### Settings
 Go to admin ui : https://web.DOMAIN_REPLACE_ME/admin then Authentication :
+
 - Oauth : Activated
 - OAuth Only : Activated
 - OAuthClientID: stalwart 
@@ -217,24 +221,31 @@ Go to admin ui : https://web.DOMAIN_REPLACE_ME/admin then Authentication :
 - OAuth Issuer URL : https://oauth.DOMAIN_REPLACE_ME
 - Auto SSO : Activated
 #### Aurion PGP Plugin
-To use Bulwark with Aurion, you need the Aurion PGP Plugin. This is the central part of AurionMail as this plugin enble users to encrypt mails and cryptpad documents.
+AurionMail uses a dedicated PGP plugin for Bulwark Webmail to manage end-to-end encryption for emails and Cryptpad documents.
 
-Now, because of restrcitions in plugin system of Bulwark, we can't just provide the zip file of the plugin. But don't worry ! It is very simple.
-- Download https://github.com/AurionMail/bulwark-pgp-plugin/releases/download/2.0.1/index.js 
-- Download https://github.com/AurionMail/bulwark-pgp-plugin/releases/download/2.0.1/manifest.json
-- The file you need to edit is the manifest. Indeed, Bulwark require all Origin used by a plugin to be in the manifest. So, you need to replace
-```
+1. Download from the [latest release](https://github.com/AurionMail/bulwark-pgp-plugin/releases) :
+* index.js
+* manifest.json
+
+2. Edit `manifest.json` and replace placeholder domains with your production endpoints:
+```json
 "httpOrigins": [
-    "https://keys.openpgp.org",
-    "https://api.DOMAIN_REPLACE_ME"
-  ],
-    "frameOrigins": [
-    "https://pad.DOMAIN_REPLACE_ME"
-  ],
+  "https://keys.openpgp.org",
+  "https://api.DOMAIN_REPLACE_ME"
+  "https://sso.DOMAIN_REPLACE_ME"
+],
+"frameOrigins": [
+  "https://pad.DOMAIN_REPLACE_ME"
+  "https://sso.DOMAIN_REPLACE_ME"
+]
+
 ```
-by your real domain
-- Zip `index.js` and `manifest.json` into a zip file and upload it in administration part of Bulwark
-- Enforce this plugin and go to the plugin Settings to write the API URL, OAuth URL and Pad URL.
+3. Compress both `index.js` and `manifest.json` into a single `.zip` archive, with `zip -X aurion_pgpe2e.zip manifest.json index.js`
+4. Go to `https://web.DOMAIN_REPLACE_ME/admin` and upload the archive via the Bulwark administration panel.
+5. Enable, enforce the plugin and update its settings with your API, OAuth, and Pad URLs (without trailing / at the end).
+#### Calendar Plugin
+Just go to the marketplace on admin UI and download the `Calendar True End to End` plugin. There is no need to edit manifest or upload manually this time.
+
 #### Calendar Plugin
 Just go to the marketplace on admin UI and download the Calendar True End to End plugin. There is no need to edit manifest or upload manually this time.
 ### Cryptpad
