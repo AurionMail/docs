@@ -6,7 +6,7 @@ After=network.target
 Type=simple
 User=aurion
 WorkingDirectory=/home/aurion/aurionmail/sso
-ExecStart=/usr/bin/npm run serve
+ExecStart=/usr/bin/node server.js
 Restart=always
 RestartSec=5
 [Install]
