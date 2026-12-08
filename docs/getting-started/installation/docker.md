@@ -64,7 +64,7 @@ Admin dashboard initialized
 - you will see a link to finish install of Bulwark webmail, use it
 
 !!! warning "Mandatory Secret"
-    After the first launch, visit /conf to get a secret you can use in the .env. Then restart. If you don't do that, a default value will be used. it is ok for testing but not advised at all in production !
+    After the first start, inside the container, navigate to `runtime/apps/sso` and run `npm run opaque:setup` to get a opaque secret string to put on the .env. Then, restart the binary.
 ### Reverse Proxy
 - run
 ```

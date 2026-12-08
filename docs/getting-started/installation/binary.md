@@ -114,7 +114,7 @@ https://pad.DOMAIN.org/install/#af8fcb1157b35a8dbc7ac956e62ccfa1427d2fcb16428b4a
 ```
 
 !!! warning "Mandatory Secret"
-    After the first start, navigate to `https://sso.DOMAIN_REPLACE_ME/conf` to generate an OPRF secret required for OPAQUE authentication. Paste this value into your `.env` file and restart the binary. Do not retain default secrets in production environments.
+    After the first start, navigate to `runtime/apps/sso` and run `npm run opaque:setup` to get a opaque secret string to put on the .env. Then, restart the binary.
 
 ## Reverse Proxy Setup (Nginx)
 
