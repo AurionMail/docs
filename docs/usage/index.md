@@ -12,7 +12,7 @@ tags:
 ## Generating users
 For better compatibilities with your existing systems, Aurion doesn't come with a built-in system to generate or create users. We relie on LDAP. As a result, you must create with your habitual workflow. If you installed LLDAP, it can be done throught the webUI. To initilaize an user account, you must populated name, mail and password field.
 
-The password field is only used for initialize the user account on SSO. It will be used to authorize the user to initialize account. You won't be able to know its password.
+The password field is only used to initialize the user account on SSO. You won't be able to know the real password.
 
 To initialize their acount on the SSO, users simply go to sso.domain/init and fill their info.
 
@@ -37,14 +37,16 @@ You can use the SSO + Hydra part to authenticate users to services others than C
 ```
 ## Installation with Orchestra
 ### Refining Cryptpad Conf with Orchestra
-We choose to put the `config.js` file used to config apache in storage directory. As a result, it is freely editable by admins
+We choose to put the `config.js` and `infra.js` files used to config Cryptpad in storage directory. As a result, they are freely editable by admins.
 ### Updating
 It is an advantage of using Orchestra, updating is very simple :
-- go to Orchestra directory
+
+- go to your Orchestra directory
 - `rm -rf aurion-orchestrator aurion-orchestrator-linux-amd64.zip runtime`
-- `wget https://github.com/AurionMail/orchestra/releases/download/VERSION_NUMBER/aurion-orchestrator-linux-amd64.zip`
+- download the latest version of orchestra `wget https://github.com/AurionMail/orchestra/releases/download/VERSION_NUMBER/aurion-orchestrator-linux-amd64.zip`
 - `unzip aurion-orchestrator-linux-amd64.zip`
 - Done !
 
-## Advices for users
-At first visit of webmail, you need to go to settings-> Aurion PGP to generate or upload your PGP key. Once generated, you need to lock and unlock it before activating Cryptpad
+## Other settings
+### Auto generate keys
+In the Aurion PGP settings, as an admin you can choose if users keys should be automatically generated when they login for first time. If you choose to disable it, they need to go to settings -> Aurion PGP to generate or their your PGP key.

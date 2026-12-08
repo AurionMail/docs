@@ -10,7 +10,7 @@ tags:
 # Aurion Installation Tutorial
 This tutorial covers installation with Stalwart, Bulwark, Ory Hydra, LLDAP, CryptPad and all you need.
 ## Versions
-### Aurion 2.0.1 / Orchestra 2.0.1
+### Aurion 2.1.0 / Orchestra 2.1.0
 - Stalwart >=1.0.1
 - Cryptpad 26.10.2
 ### Aurion 1.0.0 / Orchestra 1.0.14
@@ -48,6 +48,7 @@ For testing with up to 15 users, 2GB cheap VPS is enough. In this tutorial, we w
 ## Installation Methods
 ### Orchestra
 If you want something which works in minutes, without installing node, you can use [Aurion Orchestra](./installation/binary.md). It is a single GO binary with 
+
 - Cryptpad (without Collabora)
 - Bulwark
 - Hydra + SSO
