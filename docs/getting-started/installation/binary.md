@@ -128,7 +128,8 @@ certbot certonly --webroot \
    -d api.DOMAIN_REPLACE_ME \
    -d openpgpkey.DOMAIN_REPLACE_ME \
    -d oauth.DOMAIN_REPLACE_ME \
-   -d sso.DOMAIN_REPLACE_ME
+   -d sso.DOMAIN_REPLACE_ME \
+   -d admin.DOMAIN_REPLACE_ME
 ```
 2. Generate Diffie-Hellman Parameters (mandatory for cryptpad):
 ```bash

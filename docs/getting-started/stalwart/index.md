@@ -21,6 +21,39 @@ Warning : We will soon enable the OIDC provider in stalwart. As a result, we won
 
 - Now, go to admin/Settings/x:Http/HttpSecurity/singleton and check permissve CORS to allow bulkwark to connect.
 
+## Creating the Stalwart token
+This is only mandatory if you want to use the admin panel. The user must have the Admin or System Administrator role. Ususally, this should be created with the Stalwart admin webUI. However, if the external directory is already enabled for auth, this is impossible to create it in the webUI. Two solutions :
+### Create the API token before connecting the OIDC directory
+Just go to users -> your user -> Authentication -> API token. You will have to create a password for this user if it is not created.
+### Manually creating the token
+Connect to the webUI and with your navigator console, get the user ID and the current Token.
+Then, send a POST with this body : 
+```json
+{
+  "using": [
+    "urn:ietf:params:jmap:core",
+    "urn:stalwart:jmap"
+  ],
+  "methodCalls": [
+    [
+      "x:ApiKey/set",
+      {
+        "accountId": "YOUR ACCOUNT ID, ussualy b if you use the first admin user",
+        "create": {
+          "new-key": {
+            "description": "User API key",
+            "permissions": {
+              "@type": "Inherit"
+            }
+          }
+        }
+      },
+      "0"
+    ]
+  ]
+}
+```
+
 ## Configuration
 Navigate to webUI with your admin account, then : Authentication->Directories 
 
