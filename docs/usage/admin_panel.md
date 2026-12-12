@@ -13,13 +13,15 @@ tags:
 ## Availability
 !!! warning "LDAP needed"
     At the moment, the admin panel is not available if you use an external directory. Indeed, the features handled are in the scope of your external IdP
+
+The admin panel can only be accessed by used which Stalwart roles are Admin or System Administrator. If they are not, they will be redirected to webmail.
 ## Managing users
 You can, in the user panel
 
 - Create a new user in the LDAP directory with a temporary password. The user can just go to the init page of sso to initialise the account.
-- See the user state : Created in LDAP, created in Stalwart directory, created in Cryptpad directory. Indeed, the creation in Stalwart and Cryptpad are made when the user login for the first time to the webmail and to Cryptpad
-- Copy the user Cryptpad public key. This is usefull to add more storage to user or make it admin in Cryptpad. Indeed, cryptpad doesn't allow to get the public key from the pseudo.
-- Change the user role in Stalwart. It allow user to be admin of Stalwart and access admin features in webmail
+- See the user state : Created in LDAP, created in Stalwart directory, created in Cryptpad directory. Indeed, the creation in Stalwart and Cryptpad are made when the user login for the first time to the webmail and to Cryptpad. When user is not present, dot is orange, on the contrary, it is green. For Cryptpad dot, there is another state : present with a custom storage plan which produces a violet dot and indicate when hovering the plan used by the user. 
+- Copy the user Cryptpad public key. This is usefull to add more storage to user or make it admin in Cryptpad.
+- Change the user role in Stalwart. It allow user to be admin of Stalwart and access admin features in webmail and this admin panel.
 ## Self service registering
 ### Activate this feature
 This feature must be enabled in the `.env` file of Orchestra or Capitol with `ALLOW_REGISTERING_WITH_VALIDATION_CHAIN=true`.
