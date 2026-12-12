@@ -9,7 +9,10 @@ tags:
 
 # Admin panel
 !!! info 
-    Using the admin panel is facultative if you don't want to use the features it handle. Aurionmail will continue to work. 
+    Using the admin panel is facultative if you don't want to use the features it handles. Aurionmail will continue to work. 
+
+<img src="../assets/images/capitol.png" alt="Capitol admin panel" />
+
 ## Availability
 !!! warning "LDAP needed"
     At the moment, the admin panel is not available if you use an external directory. Indeed, the features handled are in the scope of your external IdP
@@ -24,7 +27,7 @@ You can, in the user panel
 - Change the user role in Stalwart. It allow user to be admin of Stalwart and access admin features in webmail and this admin panel.
 ## Self service registering
 ### Activate this feature
-This feature must be enabled in the `.env` file of Orchestra or Capitol with `ALLOW_REGISTERING_WITH_VALIDATION_CHAIN=true`.
+This feature must be enabled in the `.env` file of Orchestra or SSO App with `ALLOW_REGISTERING_WITH_VALIDATION_CHAIN=true`.
 ### Validation chains
 You can enable self service registering with a validation chain, i.e. a token. With this validation chain, users can to the register page of sso to create their account themselves. The admin panel allow to
 
