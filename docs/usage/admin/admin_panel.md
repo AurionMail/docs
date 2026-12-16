@@ -21,9 +21,8 @@ The admin panel can only be accessed by used which Stalwart roles are Admin or S
 ## Managing users
 You can, in the user panel
 
-- Create a new user in the LDAP directory with a temporary password. The user can just go to the init page of sso to initialise the account.
 - See the user state : Created in LDAP, created in Stalwart directory, created in Cryptpad directory. Indeed, the creation in Stalwart and Cryptpad are made when the user login for the first time to the webmail and to Cryptpad. When user is not present, dot is orange, on the contrary, it is green. For Cryptpad dot, there is another state : present with a custom storage plan which produces a violet dot and indicate when hovering the plan used by the user. 
-- Copy the user Cryptpad public key. This is usefull to add more storage to user or make it admin in Cryptpad.
+- Copy the user Cryptpad public key. This is usefull to add more storage to user or make it admin in Cryptpad. Making it admin directly in Capitol is not available at the moment.
 - Change the user role in Stalwart. It allow user to be admin of Stalwart and access admin features in webmail and this admin panel.
 ## Self service registering
 ### Activate this feature
