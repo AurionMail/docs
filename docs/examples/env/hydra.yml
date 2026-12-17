@@ -20,6 +20,10 @@ secrets:
 
 ttl:
   access_token: 5m
+
+log:
+  level: fatal
+
   
 oidc:
   subject_identifiers:
