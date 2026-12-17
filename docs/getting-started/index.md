@@ -10,6 +10,9 @@ tags:
 # Aurion Installation Tutorial
 This tutorial covers installation with Stalwart, Bulwark, Ory Hydra, LLDAP, CryptPad and all you need.
 ## Versions
+### Aurion 2.2.0 / Orchestra 2.2.0
+- Stalwart >=1.0.3
+- Cryptpad 26.10.2
 ### Aurion 2.1.0 / Orchestra 2.1.0
 - Stalwart >=1.0.1
 - Cryptpad 26.10.2

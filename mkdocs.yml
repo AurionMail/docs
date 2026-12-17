@@ -48,6 +48,7 @@ nav:
           - Binary: getting-started/installation/binary.md
           - Docker: getting-started/installation/docker.md
           - Advanced: getting-started/installation/advanced.md
+      - Upgrading: getting-started/upgrade.md
   - Usage:
       - Administrators:
           - Overview: usage/admin/index.md

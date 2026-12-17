@@ -77,6 +77,8 @@ Navigate to webUI with your admin account, then : Authentication->Directories
 
 - Skip Audience validation : true
 
+- Introspection Authentication Method : No authentication
+
 - Don't forget to add your domain to username domain.
 
 Navigate to Authentication -> General: Select your created directory as the primary authentication directory
