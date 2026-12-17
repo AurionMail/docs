@@ -65,9 +65,11 @@ Proton offers a smooth single-password experience, but its backend is closed-sou
 - **Web Key Server** : Imported/Generated key in the PGP Plugin are automatically discoverable with Web Key Directory.
 - **Basic Integration with external SSO with OIDC** : Let users authenticate with an external IdP supporting OIDC. Users still need a second password to encryot their data in AurionMail.
 - **Calendar Encryption** : See [this page](github.com/paulhenry46/calendar-plugin/) for details
+- **Admin panel** : Admin panel to see Aurion users and manage codes to let users create new accounts
+- **Self-service registering** : With a code provided by admins, anyone can create an account.
+- **Emergency Account Hold:** Users can choose other account to place  their account on hold if needed, preventing access even if password is discovered. 
 
 ### Roadmap / Planned Features
-- **Emergency Account Hold:** A secure URL generated at account creation that disables the account if accessed (protecting data if a master password is compromised).
 - **Emergency Account Destruction:** A secure URL that permanently destroys the account and its associated keys if visited.
 - **Contacts Encryption**
 - **Advanced Integration with external SSO** : Promote users as admin depending of their group.
