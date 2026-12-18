@@ -40,7 +40,7 @@ You will need to generate some secrets during the installation process. You can 
 - get latest release zip : wget https://github.com/AurionMail/docs/releases/download/0.0.2/aurionmail.zip
 - unzip aurionmail.zip
 
-You have now installed the API, Hydra, the SSO app and the bridges. Now, let's configure these !
+You have now installed the API, Hydra, the SSO app, the admin panel and the bridges. Now, let's configure these !
 ## Ory Hydra
 - sudo -i -u postgres
 - createdb hydra
@@ -95,9 +95,23 @@ We use this app to check credential against LDAP and let the user consent to giv
 !!! warning "Mandatory Secret"
     After the first start, run `npm run opaque:setup` to get a opaque secret string to put on the .env. Then, restart the binary.
 
+## Admin panel (Aurion Capitol)
+This is a very basic admin panel used to manage your users and validation chains (used for the registering feature)
+### Installation
+- cd /home/aurion/aurionmail/capitol
+- cp .example.env .env
+- nano .env and add the .env with [your values](../../examples/env/capitol.env). You can also add them to your .service file (next line) but a .env must be present (even empty) :
+- sudo nano /etc/systemd/system/aurion-capitol.service and add the content of the [service file](../../examples/systemd/aurion-capitol.service)
+- sudo systemctl daemon-reload
+- sudo systemctl start aurion-capitol.service
+- sudo systemctl enable aurion-capitol.service
+- add the webserver conf file, add https and enable it
+    - [apache](../../examples/apache/admin.conf)
+    - [nginx](../../examples/nginx/admin.domain)
+
 ## Cryptpad
 - sudo -u pad bash
-- wget https://github.com/AurionMail/docs/releases/download/0.0.2/cryptpad.zip 
+- get the latest version from releases : https://github.com/AurionMail/docs/releases/
 - unzip cryptpad.zip 
 - cd cryptpad
 - find customize lib www -type f -exec sed -i 's/AURION_DOMAIN_REPLACE_ME/DOMAIN_REPLACE_ME/g' {} +
@@ -120,23 +134,13 @@ We use this app to check credential against LDAP and let the user consent to giv
 
 - nano /home/pad/cryptpad/config/sso.js and add the content of [sso file](../../examples/env/pad/sso.js)
 - now you can run `systemctl status cryptpad.service` to get the admin temp key used to create the first admin and initiliaze Cryptpad.
-## Stalwart Web Server
-### Installation
-Run the [Installation Script](https://stalw.art/docs/install/platform/linux/) provided by Stalwart and follow the standard configuration.
-- add the webserver conf file, add https and enable it
-    - [apache](../../examples/apache/mail.conf)
-    - [nginx](../../examples/nginx/mail.domain)
 
-Warning : We will soon enable the OIDC provider in stalwart. As a result, we won't be able to connect to admin account in admin webUI. So, you need to add the env variable STALWART_RECOVERY_ADMIN=admin:STALWART_ADMIN_PASSWORD.
-
-- sudo nano /etc/stalwart/stalwart.env
-- Now, go to admin/Settings/x:Http/HttpSecurity/singleton and check permissve CORS to allow bulwark to connect.
 ## Bulwark Webmail
 Some servers do not have enough CPU to build the app, so we let github build it and we download.  
 
 - sudo -u bulwark bash
-- wget https://github.com/bulwarkmail/webmail/releases/download/1.7.8/bulwark-standalone-1.7.8-linux-amd64.tar.gz 
-- tar -xvf bulwark-standalone-1.7.8-linux-amd64.tar.gz
+- Get the lates standalone version from https://github.com/bulwarkmail/webmail/releases/
+- tar -xvf bulwark-standalone-version-linux-amd64.tar.gz
 - sudo nano /etc/systemd/system/bulwark-webmail.service and add the content of the [service file](../../examples/systemd/bulwark-webmail.service)
 - nano .env.local and add the content of [.env.local file](../../examples/env/bulwark.env.local).
 - sudo systemctl daemon-reload
@@ -201,6 +205,22 @@ sudo ./hydra create oauth2-client \
   --id cryptpad \
   --name "CryptPad" \
   --secret "SECRET_CRYPTPAD_SSO" \
+  --access-token-strategy jwt \
+  --grant-type authorization_code,refresh_token \
+  --response-type code \
+  --scope openid,profile,email,offline_access \
+  --redirect-uri "https://pad.DOMAIN_REPLACE_ME/ssoauth" \
+  --token-endpoint-auth-method client_secret_basic \
+  --skip-consent
+```
+
+### Admin panel
+```bash
+sudo ./hydra create oauth2-client \
+  --endpoint http://127.0.0.1:4445 \
+  --id aurion_capitol \
+  --name "Aurion Capitol" \
+  --secret "YOUR SECRET" \
   --access-token-strategy jwt \
   --grant-type authorization_code,refresh_token \
   --response-type code \

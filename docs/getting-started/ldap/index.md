@@ -13,7 +13,7 @@ AurionMail works
 
 - with an external IdP. This is the source of truth for users, but end-users will need 2 passwords.
 
-- with an LDAP service. In this case, only one password is needed.
+- with an LDAP service. In this case, only one password is needed for final users.
 
 If you have already a LDAP service or want to use an external IdP, you can ignore this.
 ## LDAP

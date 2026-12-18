@@ -1,0 +1,14 @@
+[Unit]
+Description=Aurion Capitol admin panel
+
+[Service]
+Type=simple
+User=aurion
+WorkingDirectory=/home/aurion/aurionmail/capitol
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=5
+EnvironmentFile=/home/aurion/aurionmail/capitol/.env
+
+[Install]
+WantedBy=multi-user.target

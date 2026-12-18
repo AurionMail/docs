@@ -10,6 +10,9 @@ tags:
 # Aurion Installation Tutorial
 This tutorial covers installation with Stalwart, Bulwark, Ory Hydra, LLDAP, CryptPad and all you need.
 ## Versions
+### Aurion 2.2.0 / Orchestra 2.2.0
+- Stalwart >=1.0.3
+- Cryptpad 26.10.2
 ### Aurion 2.1.0 / Orchestra 2.1.0
 - Stalwart >=1.0.1
 - Cryptpad 26.10.2
@@ -31,6 +34,7 @@ All the following subdomain MUST be on the same domain :
 - pad. used by Cryptpad
 - sand. used by Cryptpad
 - api : used by Aurion Core API
+- admin : used by admin panel (this admin panel is facultative. If you don't want to use it, aurion will wtill works. )
 
 These subdomains can be ignored if you have already installed the services. They can be on a different domain.
 
@@ -82,6 +86,7 @@ It is the recommened method for people who want to keep all control on their dat
 | **Ory Hydra** | Authentication (Auth) | `127.0.0.1:4444` | `oauth.` | `aurion` | `MANUAL` |/home/aurion/aurionmail/hydra | 🟢 Yes |
 | **Ory Hydra** | Administration (Admin) | `127.0.0.1:4445` | - | `aurion` | `MANUAL` | /home/aurion/aurionmail/hydra| 🟢 Yes |
 | **SSO App** | Application SSO | `127.0.0.1:3030` | `sso.` | `aurion` | `MANUAL` |/home/aurion/aurionmail/sso | 🟢 Yes |
+| **SSO App** | Admin panel | `127.0.0.1:4000` | `admin.` | `aurion` | `MANUAL` |/home/aurion/aurionmail/capitol | 🟢 Yes |
 | **Cryptpad** | Web App  | `127.0.0.1:3010` | `pad.` / `sand.` | `pad` | `MANUAL` |/home/pad/cryptpad/ | 🟢 Yes |
 | **Cryptpad** | WebSockets | `127.0.0.1:3013` | `pad.` / `sand.` | `pad` | `MANUAL` | /home/pad/cryptpad| 🟢 Yes |
 | **Bulwark Webmail** | Webmail UI | `127.0.0.1:3000` | `web.` | `bulwark` | `MANUAL` |/home/bulwark/webmail | 🟢 Yes |

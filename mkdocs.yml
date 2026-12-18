@@ -48,7 +48,14 @@ nav:
           - Binary: getting-started/installation/binary.md
           - Docker: getting-started/installation/docker.md
           - Advanced: getting-started/installation/advanced.md
+      - Upgrading: getting-started/upgrade.md
   - Usage:
+      - Administrators:
+          - Overview: usage/admin/index.md
+          - Capitol: usage/admin/admin_panel.md
+          - External SSO: usage/admin/external_sso.md
+      - Users:
+          - Overview: usage/users/security.md
       - Overview: usage/index.md
       - External SSO: usage/external_sso.md
   - Development:
