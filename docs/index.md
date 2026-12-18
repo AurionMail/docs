@@ -49,12 +49,13 @@ AurionMail Suite bridges this gap by delivering the smooth Zero-Knowledge experi
 | Feature | Proton Suite | Nextcloud + Mail | Standard CryptPad | **AurionMail Suite** |
 | --- | --- | --- | --- | --- |
 | **100% Open Source & Self-Hosted** | ❌ *(Proprietary backend)* | 🟢 Yes | 🟢 Yes | 🟢 **Yes** |
-| **E2EE Email, Documents, Calendar** | 🟢 Yes | 🟡 *(Complex / Plugin-based)* | ❌ *(No built-in email)* | 🟢 **Yes** |
-| **Unified Identity & Encryption (1 Password)** | 🟢 Yes | ❌ *(Fragmented SSO / Manual PGP)* | ❌ *(Docs-only account scope)* | 🟢 **Yes** |
-| **Open Standards (OpenPGP, JMAP)** | 🟡 *(OpenPGP supported, limited key discovery)* | 🟢 Yes | ❌ *(N/A for email)* | 🟢 **Yes** |
+| **E2EE Email, Documents, Calendars** | 🟢 Yes | 🟡 *(Complex / Plugin-based)* | ❌ *(Docs-only account scope)* | 🟢 **Yes** |
+| **Unified Identity & Encryption (1 Password)** | 🟢 Yes | ❌ *(Manual PGP)* | ❌ *(Docs-only account scope)* | 🟢 **Yes** |
+| **Open Standards (OpenPGP, JMAP)** | 🟡 *(OpenPGP supported, limited key discovery)* | 🟢 Yes | ❌ *(Docs-only account scope)* | 🟢 **Yes** |
+
 
 #### vs. Standard CryptPad
-CryptPad excels at secure document collaboration but lacks email. AurionMail extends CryptPad with a fully integrated, E2EE JMAP email client—sharing the same single Zero-Knowledge password so users don't have to manage two isolated systems.
+CryptPad excels at secure document collaboration but lacks email. AurionMail extends CryptPad with a fully integrated, E2EE JMAP email client, sharing the same single Zero-Knowledge password so users don't have to manage two isolated systems.
 
 #### vs. Nextcloud + Mail
 Nextcloud Mail is a standard IMAP client that relies on browser extensions (like Mailvelope) and manual PGP key management for end-to-end encryption. AurionMail delivers seamless, out-of-the-box Zero-Knowledge encryption without complex user workflows.
