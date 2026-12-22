@@ -56,6 +56,7 @@ nav:
           - External SSO: usage/admin/external_sso.md
       - Users:
           - Overview: usage/users/security.md
+          - Recovering Account: usage/users/recover.md
       - Overview: usage/index.md
       - External SSO: usage/external_sso.md
   - Development:
