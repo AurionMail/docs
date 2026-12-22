@@ -62,6 +62,7 @@ nav:
       - Overview: development/index.md
       - Architecture:
           - Security Model: development/architecture/security_model.md
+          - Keys Schema: development/architecture/keys.md
       - Protocols:
           - Overview: development/protocols/index.md
           - Login: development/protocols/login.md
