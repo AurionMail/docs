@@ -28,6 +28,8 @@ This feature allows you to authorize trusted colleagues to temporarily lock your
 ## How to configure it
 Go to **Settings -> Plugins -> Aurion PGP** to designate trusted users within your organization. These users can place your account on hold if needed, **but they cannot unlock it or access any of your data**.
 
+<img src="../../assets/images/plugin/hold.png" alt="Login" />
+
 ## What happens when your account is on hold
 When your account is on hold, the server completely stops serving your data, even if someone logs in with the correct password:
 
