@@ -78,6 +78,7 @@ Proton offers a smooth single-password experience, but its backend is closed-sou
 - **Admin panel** : Admin panel to see Aurion users and manage codes to let users create new accounts
 - **Self-service registering** : With a code provided by admins, anyone can create an account.
 - **Emergency Account Hold:** Users can choose other account to place  their account on hold if needed, preventing access even if password is discovered.
+- **Recover account:** : If you loose your password, you can recover your account and data with the 15 words kit delivered at account creation or  by giving another user to ability to recover your account.
 
 ### Roadmap / Planned Features
 - **Emergency Account Destruction:** A secure URL that permanently destroys the account and its associated keys if visited.
