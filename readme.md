@@ -69,6 +69,12 @@ Proton offers a smooth single-password experience, but its backend is closed-sou
 - **Self-service registering** : With a code provided by admins, anyone can create an account.
 - **Emergency Account Hold:** Users can choose other account to place  their account on hold if needed, preventing access even if password is discovered. 
 - **Recover account:** : If you loose your password, you can recover your account and data with the 15 words kit delivered at account creation or  by giving another user to ability to recover your account.
+### Work in Progress
+- Add to Cryptpad button on each email attachments [Waiting for Bulwark webmail, the needed hook is currently available on for unencrypted attachments]
+- refactor the "attach from Cryptpad" button to attach a Cryptpad file to an email to use a more secure method [100%]
+- Reserved usernames to prevent users to register with some username like admin@, support@ [100%]
+- Refactored admin dashboard [100%]
+- automatically aply limits (disk usage) to stalwart accounts [100%]
 ### Roadmap / Planned Features
 - **Emergency Account Destruction:** A secure URL that permanently destroys the account and its associated keys if visited.
 - **Contacts Encryption**
