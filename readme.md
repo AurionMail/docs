@@ -69,12 +69,17 @@ Proton offers a smooth single-password experience, but its backend is closed-sou
 - **Self-service registering** : With a code provided by admins, anyone can create an account.
 - **Emergency Account Hold:** Users can choose other account to place  their account on hold if needed, preventing access even if password is discovered. 
 - **Recover account:** : If you loose your password, you can recover your account and data with the 15 words kit delivered at account creation or  by giving another user to ability to recover your account.
-### Work in Progress
-- Add to Cryptpad button on each email attachments [Waiting for Bulwark webmail, the needed hook is currently available on for unencrypted attachments]
-- refactor the "attach from Cryptpad" button to attach a Cryptpad file to an email to use a more secure method [100%]
-- Reserved usernames to prevent users to register with some username like admin@, support@ [100%]
-- Refactored admin dashboard [100%]
-- automatically aply limits (disk usage) to stalwart accounts [100%]
+### Added in 2.4.0
+- Cryptpad integration with webmail : add to Cryptpad on each attachment, select from Cryptpad (links or copies), Cryptpad basic UI
+- When allowing to register, admin can reserve usernames to prevent users to register with some username like admin@, support@
+- automatically apply disk usage quota to stalwart accounts
+- Orchestra : divide workflow : with `extract`, you can just extract data and with `launch` just start aurion without extracting
+### Next feature
+- **Contacts Encryption**
+### Roadmap / Planned Features
+- **Emergency Account Destruction:** A secure URL that permanently destroys the account and its associated keys if visited.
+- **Advanced Integration with external SSO** : Promote users as admin depending of their group.
+- **Android  App** All in One Mail/Calendar/Contact
 ### Roadmap / Planned Features
 - **Emergency Account Destruction:** A secure URL that permanently destroys the account and its associated keys if visited.
 - **Contacts Encryption**
@@ -108,10 +113,12 @@ Proton offers a smooth single-password experience, but its backend is closed-sou
 <td><sub><b>Cryptpad Settings</b> – You can still edit your cryptpad settings.</sub></td>
 </tr>
 <tr>
-<td width="50%"><img src="./docs/assets/images/share.png" alt="Share" /></td>
+<td width="50%"><img src="./docs/assets/images/share.png" alt="Login" /></td>
+<td width="50%"><img src="./docs/assets/images/cryptpad_plugin.png" alt="Login" /></td>
 </tr>
 <tr>
 <td><sub><b>Share</b> – from  Cryptpad.</sub></td>
+<td><sub><b>Access cryptpad</b> – from  webmail.</sub></td>
 </tr>
 </table>
 
