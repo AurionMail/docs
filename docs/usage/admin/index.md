@@ -39,7 +39,7 @@ You can use the SSO + Hydra part to authenticate users to services others than C
 ### Refining Cryptpad Conf with Orchestra
 We choose to put the `config.js` and `infra.js` files used to config Cryptpad in storage directory. As a result, they are freely editable by admins.
 ### Updating
-It is an advantage of using Orchestra, updating is very simple :
+When using using Orchestra, updating is straightforward :
 
 - go to your Orchestra directory
 - `rm -rf aurion-orchestrator aurion-orchestrator-linux-amd64.zip runtime`
@@ -47,6 +47,9 @@ It is an advantage of using Orchestra, updating is very simple :
 - `unzip aurion-orchestrator-linux-amd64.zip`
 - Done !
 
+However, for some releases, you need to make additionnal operations. [See them](../../getting-started/upgrade).
 ## Other settings
 ### Auto generate keys
 In the Aurion PGP settings, as an admin you can choose if users keys should be automatically generated when they login for first time. If you choose to disable it, they need to go to settings -> Aurion PGP to generate or their your PGP key.
+### Stalwrat Disk usage quota :
+With `STALWART_MAX_DISK_QUOTA` env key, put in Bytes the defaukt disk quota applied for each new users.
